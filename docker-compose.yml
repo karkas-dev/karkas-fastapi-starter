@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=replace-with-strong-random-secret
+      - DB_PATH=/data/api.db
+    volumes:
+      - api_data:/data
+volumes:
+  api_data:
